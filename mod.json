@@ -1,0 +1,41 @@
+{
+  "geode": "4.0.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "owenpro2016.spamregulator",
+  "name": "SpamRegulator",
+  "version": "0.5.1",
+  "developer": "owenpro2016",
+  "description": "Experimental Wave input cadence prototype with conservative two-way clearance checks. Does not modify game physics.",
+  "repository": "https://github.com/owenpro2016-cmyk/SpamRegulator",
+  "tags": ["gameplay", "utility"],
+  "early-load": false,
+  "settings": [
+    {
+      "id": "enabled",
+      "name": "Enable SpamRegulator",
+      "description": "Regulate rapid Wave button alternation only when both vertical directions have clearance. Experimental; disable if input feels wrong.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "period-ticks",
+      "name": "Base period (ticks)",
+      "description": "Base interval before speed scaling.",
+      "type": "int",
+      "default": 4,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "id": "exit-ticks",
+      "name": "Exit timeout (ticks)",
+      "description": "Return to real input after this many ticks without a real button change.",
+      "type": "int",
+      "default": 12,
+      "min": 2,
+      "max": 120
+    }
+  ]
+}
