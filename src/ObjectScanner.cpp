@@ -38,15 +38,12 @@ Clearance ObjectScanner::scan(CCArray* objects, CCPoint pos, CCRect player,
 
     direction = direction < 0.f ? -1.f : 1.f;
 
-    // Use the player's actual bounding box as the corridor origin. This keeps
-    // the scan aligned with the same parent-space AABBs returned by getBoundingBox().
+    // Use GameObject collision rectangles and keep the scan in level space.
     const float playerLeft = player.getMinX();
     const float playerRight = player.getMaxX();
     const float playerBottom = player.getMinY();
     const float playerTop = player.getMaxY();
 
-    // Scan the complete swept horizontal corridor rather than five sample
-    // points. A thin obstacle between sample points can no longer be skipped.
     const float forwardEnd = (direction > 0.f)
         ? playerRight + lookAhead
         : playerLeft - lookAhead;
@@ -69,19 +66,16 @@ Clearance ObjectScanner::scan(CCArray* objects, CCPoint pos, CCRect player,
             continue;
         }
 
-        const auto box = object->getBoundingBox();
+        const auto box = object->getObjectRect();
         if (!isFiniteRect(box) || !overlapsX(corridorLeft, corridorRight, box)) {
             continue;
         }
 
-        // Any object intersecting the player's current vertical lane blocks
-        // the corridor, including the padding around the player's hitbox.
         if (box.getMaxY() >= playerBottom - kVerticalPadding &&
             box.getMinY() <= playerTop + kVerticalPadding) {
             result.blockedAhead = true;
         }
 
-        // Track the nearest obstacle above and below across the whole corridor.
         if (box.getMinY() >= playerTop) {
             nearestAbove = std::min(nearestAbove, box.getMinY() - playerTop);
         }
