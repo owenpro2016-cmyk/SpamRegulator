@@ -44,7 +44,6 @@ Clearance ObjectScanner::scan(CCArray* objects, CCPoint pos, CCRect player,
     const float playerRight = player.getMaxX();
     const float playerBottom = player.getMinY();
     const float playerTop = player.getMaxY();
-    const float halfWidth = player.size.width * 0.5f;
 
     // Scan the complete swept horizontal corridor rather than five sample
     // points. A thin obstacle between sample points can no longer be skipped.
