@@ -1,11 +1,11 @@
 {
-  "geode": "6.0.0",
+  "geode": "v5.11.2",
   "gd": {
     "android": "2.2091"
   },
   "id": "owenpro2016.spamregulator",
   "name": "SpamRegulator",
-  "version": "0.5.2",
+  "version": "v0.5.3",
   "developer": "owenpro2016",
   "description": "Experimental Wave input cadence prototype with conservative two-way clearance checks. Does not modify game physics.",
   "repository": "https://github.com/owenpro2016-cmyk/SpamRegulator",
