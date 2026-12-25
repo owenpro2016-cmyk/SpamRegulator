@@ -79,7 +79,7 @@ bool hasTwoWayClearance(PlayerObject* player) {
     auto layer = typeinfo_cast<GJBaseGameLayer*>(player->m_gameLayer);
     if (!layer || !layer->m_objects) return false;
 
-    const auto bounds = player->getBoundingBox();
+    const auto bounds = player->getObjectRect();
     const float direction = player->m_isGoingLeft ? -1.f : 1.f;
     const float lookAhead = std::clamp(player->m_playerSpeed * 5.f, 28.f, 72.f);
     const auto clearance = spamreg::ObjectScanner::scan(
