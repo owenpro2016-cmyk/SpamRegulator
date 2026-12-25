@@ -16,7 +16,7 @@ Geode mod source targeting Geometry Dash 2.2.2091 and Android 64-bit (arm64-v8a)
 
 ## Important status
 
-**This is not a verified release.** The source has not yet been confirmed to compile against the exact Geode bindings or run in Geometry Dash. The GitHub Actions workflow attempts an Android64 build and publishes the `.geode` file as an artifact only if compilation succeeds. A workflow file is not evidence of a successful build.
+**This is not a verified release.** The first CI attempt exposed two invalid rectangle calls; both have been replaced with the GD 2.2.2091 `getObjectRect()` binding, and a fresh Android64 build is being triggered. The source has not yet been confirmed to compile against the exact Geode bindings or run in Geometry Dash. The GitHub Actions workflow attempts an Android64 build and publishes the `.geode` file as an artifact only if compilation succeeds. A workflow file is not evidence of a successful build.
 
 The scanner is a coarse, constant-height AABB heuristic—not a Wave trajectory simulator. It does not model slopes, rotated hitboxes, moving hazards, portal transitions ahead of the player, mini-wave changes, or precise collision timing. A clear scan is not a guarantee of safe passage. Keep the setting disabled until a successful build and manual testing.
 
