@@ -1,5 +1,5 @@
 {
-  "geode": "5.11.2",
+  "geode": "v6.0.0",
   "gd": {
     "android": "2.2091"
   },
@@ -9,7 +9,10 @@
   "developer": "owenpro2016",
   "description": "Experimental Wave input cadence prototype with conservative two-way clearance checks. Does not modify game physics.",
   "repository": "https://github.com/owenpro2016-cmyk/SpamRegulator",
-  "tags": ["gameplay", "utility"],
+  "tags": [
+    "gameplay",
+    "utility"
+  ],
   "early-load": false,
   "settings": [
     {
