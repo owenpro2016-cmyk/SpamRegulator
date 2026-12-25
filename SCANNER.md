@@ -1,7 +1,16 @@
-# Scanner notes — 0.5.1
+# Scanner notes — 0.5.2
 
-The scanner samples five horizontal slices along a short look-ahead corridor. It uses axis-aligned object bounds and ignores passable, decorative, hidden, and disabled objects.
+## What changed
 
-The runtime requires **both** vertical directions to pass the clearance test before engaging. It repeats the scan before every generated input edge. If either direction fails, it restores the most recently observed real button state and disengages.
+- Replaced five spaced horizontal samples with one continuous horizontal AABB corridor.
+- Narrow objects located between former sample points are now considered.
+- The corridor starts at the player's leading hitbox edge and extends by the configured look-ahead distance.
+- Invalid or non-finite player/object bounds fail closed or are ignored as invalid object geometry.
+- Vertical clearance is measured against the closest eligible object anywhere in the swept corridor.
+- Existing filters for passable, decorative, hidden, and disabled objects are retained.
 
-This is deliberately conservative, but it is not a physics simulation. It does not predict the Wave's exact path, collision timing, slopes, rotated hitboxes, moving hazards, portals, mini-wave changes, or future speed/gravity changes. It can still miss hazards or reject safe corridors. Never treat it as a guarantee against collisions.
+## Current limits
+
+This remains a conservative AABB scanner, not a Wave physics simulator. It does not calculate the exact Wave trajectory, collision timing, slopes, rotated hitboxes, moving hazards, portals, mini-wave changes, or future speed/gravity changes. AABB results can still reject safe passages or miss collision behavior that differs from the reported bounding boxes. It is not a guarantee against collisions.
+
+The scanner change is isolated to obstacle scanning. It does not change the input detector, engagement state machine, cadence, or settings.
